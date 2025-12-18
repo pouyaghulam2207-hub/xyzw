@@ -155,7 +155,7 @@ public abstract class ICMazeArea extends Area {
     }
 
     // ---------- AJOUT : position aléatoire sur le graphe ----------
-    protected DiscreteCoordinates randomGraphCell() {
+    public DiscreteCoordinates randomGraphCell() {
         List lst = new ArrayList<>(graph.keySet());
         Collections.shuffle(lst, RandomGenerator.rng);
         return (DiscreteCoordinates) lst.get(0);

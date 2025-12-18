@@ -9,6 +9,9 @@ import ch.epfl.cs107.play.math.Orientation;
 import java.util.List;
 import java.util.Queue;
 
+import static java.awt.ComponentOrientation.getOrientation;
+import static java.nio.file.Files.move;
+
 public abstract class LogMonster extends PathFinderEnemy {
 
     private static final int MAX_LIFE = 5;          // PV max
@@ -80,11 +83,22 @@ public abstract class LogMonster extends PathFinderEnemy {
         }
     }
 
+    private boolean isDead() {
+        return false;
+    }
+
     /** Le joueur est-il exactement devant le monstre ? */
     private boolean isJustInFrontOf(ICMazePlayer player) {
         DiscreteCoordinates myCell = getCurrentMainCellCoordinates();
         DiscreteCoordinates frontCell = myCell.jump(getOrientation().toVector());
         return frontCell.equals(player.getCurrentMainCellCoordinates());
+    }
+
+    private DiscreteCoordinates getOrientation() {
+        return null;
+    }
+
+    private DiscreteCoordinates getCurrentMainCellCoordinates() {
     }
 
     // ---------------- GESTION DES ÉTATS ----------------
@@ -104,6 +118,9 @@ public abstract class LogMonster extends PathFinderEnemy {
             }
             stateTimer = STATE_TRANSITION_TIME;
         }
+    }
+
+    private void orientate(Orientation orientation) {
     }
 
     private void handleWanderingState() {

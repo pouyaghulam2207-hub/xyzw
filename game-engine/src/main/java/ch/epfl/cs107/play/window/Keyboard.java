@@ -43,6 +43,7 @@ public interface Keyboard {
     int X = 88;
     int Y = 89;
     int Z = 90;
+    int LSHIFT = ;
 
     /**
      * Getter for the button corresponding to the given code
